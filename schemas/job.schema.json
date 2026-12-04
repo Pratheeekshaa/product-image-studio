@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product Image Studio Job v1",
+  "type": "object",
+  "required": ["schema_version", "job_id", "project_id", "source_fingerprint", "source", "prompt", "preservation", "size", "placement", "seed", "count", "steps"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "job_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "project_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "source_fingerprint": {"type": "string"},
+    "source": {"const": "source.png"},
+    "prompt": {"type": "string", "minLength": 1},
+    "preservation": {"type": "string"},
+    "size": {"enum": [[1024,1024],[1024,1280],[1280,1024]]},
+    "placement": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0, "maximum": 1}},
+    "seed": {"type": "integer", "minimum": 0},
+    "count": {"type": "integer", "minimum": 1, "maximum": 3},
+    "steps": {"type": "integer", "minimum": 1, "maximum": 60}
+  }
+}

@@ -1,0 +1,8 @@
+# Notebook-only; do not install on the 8 GB laptop.
+# PyTorch is provided by Colab. GPU inference still needs runtime validation.
+diffusers>=0.32,<0.36
+transformers>=4.49,<4.58
+accelerate>=1.2,<2
+safetensors>=0.4,<1
+rembg[cpu]>=2.0.60,<3
+Pillow>=11,<14
