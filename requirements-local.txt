@@ -1,3 +1,4 @@
 streamlit>=1.41,<2
 Pillow>=11,<14
 pytest>=8,<10
+gradio_client>=1.8,<3

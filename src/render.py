@@ -69,10 +69,12 @@ def dimensions(p,aid,rows):
         arrow(d,a,b,p['accent'],max(2,W//300))
         label=f"{r['label']}: {r['value']:g} {r['unit']}"
         ft=font(max(14,int(W*.021))); tw=d.textlength(label,font=ft)
-        x=(a[0]+b[0])/2-tw/2;y=(a[1]+b[1])/2-35
+        while tw>W*.9 and ft.size>12:
+            ft=font(ft.size-1);tw=d.textlength(label,font=ft)
+        if tw>W*.9:raise ValueError('Measurement label is too long; shorten its name.')
+        x=max(16,min(W-tw-16,(a[0]+b[0])/2-tw/2))
+        y=max(H*.20,min(H-ft.size-20,(a[1]+b[1])/2-35))
         box=(x-8,y-4,x+tw+8,y+ft.size+10)
-        inside=box[0]>=0 and box[1]>=H*.19 and box[2]<=W and box[3]<=H
-        if not inside:raise ValueError(f'Label "{label}" is outside the layout; move its arrow or shorten label.')
         for prev in boxes:
             if box[0]<prev[2] and box[2]>prev[0] and box[1]<prev[3] and box[3]>prev[1]:
                 raise ValueError('Dimension labels overlap. Move the arrow coordinates.')

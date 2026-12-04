@@ -63,3 +63,11 @@ def test_wrong_project_no_mutation(project):
 
 def test_empty_export(project):
     with pytest.raises(ValueError):jobs.export_outputs(project[0],[])
+
+@pytest.mark.parametrize('size',[[1024,1024],[1024,1280],[1280,1024]])
+def test_long_dimension_labels_fit_canvas(project,size):
+    p,a=project;p['size']=size
+    rows=core.validate_dimensions([dict(label='Overall assembled product height',value=49.8,unit='cm',x1=.87,y1=.25,x2=.87,y2=.78)])
+    im,report=render.dimensions(p,a['id'],rows)
+    assert im.size==tuple(size)
+    assert report[0]['reason']=='Overall assembled product height: 49.8 cm'
